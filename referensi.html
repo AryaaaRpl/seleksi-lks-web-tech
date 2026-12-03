@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dokumentasi Referensi Sintaks — Laravel 12 &amp; Bootstrap 5.3 (LKS Web Technologies)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 8.6pt;
+    line-height: 1.38;
+    color: #1e293b;
+    background: #ffffff;
+  }
+
+  /* Header Dokumen */
+  .doc-header {
+    border-bottom: 2.5px solid #0f172a;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .doc-title {
+    font-size: 15pt;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .doc-subtitle {
+    font-size: 8.5pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  .doc-badges {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    font-size: 7.4pt;
+    font-weight: 700;
+    padding: 2.5px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .badge-laravel { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  .badge-bs { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+  .badge-lks { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+  /* Catatan Aturan Referensi */
+  .notice-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3.5px solid #334155;
+    border-radius: 4px;
+    padding: 6px 9px;
+    font-size: 7.9pt;
+    color: #334155;
+    margin-bottom: 10px;
+  }
+
+  /* Indeks Cepat */
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+    break-inside: avoid;
+  }
+
+  .index-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 6px 8px;
+    background: #ffffff;
+  }
+
+  .index-card h4 {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 3px;
+  }
+
+  .index-card.lv h4 { color: #b91c1c; }
+  .index-card.bs h4 { color: #6b21a8; }
+
+  .index-card p {
+    font-size: 7.5pt;
+    color: #475569;
+    line-height: 1.4;
+  }
+
+  /* Bagian Utama (Laravel vs Bootstrap) */
+  .part-banner {
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 10.5pt;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    margin: 10px 0 8px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .part-laravel {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  .part-bootstrap {
+    background: #7c3aed;
+    color: #ffffff;
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* Kategori */
+  .section-title {
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 2px;
+    margin: 10px 0 6px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .section-tag {
+    font-size: 7.2pt;
+    font-weight: 600;
+    color: #64748b;
+    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  }
+
+  /* Grid 2 Kolom untuk Entri Atomik */
+  .entries-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    align-items: start;
+  }
+
+  /* Blok Entri Sintaks Atomik */
+  .entry {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 5.5px 7px;
+    background: #ffffff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+  }
+
+  .entry.full-span {
+    grid-column: span 2;
+  }
+
+  .entry-name {
+    font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+    font-size: 8.1pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 2px;
+    word-break: break-word;
+  }
+
+  .entry-name .tag-lv {
+    color: #b91c1c;
+  }
+
+  .entry-name .tag-bs {
+    color: #6b21a8;
+  }
+
+  .entry-desc {
+    font-size: 7.7pt;
+    color: #475569;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  pre.code {
+    font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+    font-size: 7.25pt;
+    line-height: 1.35;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 4px 5.5px;
+    color: #0f172a;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .doc-footer {
+    margin-top: 12px;
+    padding-top: 6px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 7.3pt;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+  <header class="doc-header">
+    <div>
+      <div class="doc-title">Dokumentasi Referensi Sintaks: Laravel 12 &amp; Bootstrap 5.3</div>
+      <div class="doc-subtitle">Indeks API Atomik untuk Seleksi LKS Web Technologies — Gaya Kamus Resmi</div>
+    </div>
+    <div class="doc-badges">
+      <span class="badge badge-laravel">Laravel 12.x</span>
+      <span class="badge badge-bs">Bootstrap 5.3</span>
+      <span class="badge badge-lks">LKS Web Tech</span>
+    </div>
+  </header>
+
+  <div class="notice-box">
+    <strong>Cara Menggunakan Referensi Ini:</strong> Setiap entri berdiri sendiri sebagai sintaks atomik (nama sintaks, keterangan 1 baris, dan contoh 1–3 baris). Rangkai sendiri logika, controller, validasi, dan tampilan sesuai kebutuhan soal.
+  </div>
+
+  <div class="index-grid">
+    <div class="index-card lv">
+      <h4>Bagian I — Laravel 12.x</h4>
+      <p>1. Artisan CLI &bull; 2. Routing &amp; Middleware (<code>bootstrap/app.php</code>) &bull; 3. Schema &amp; Migration &bull; 4. Eloquent ORM &amp; Relasi &bull; 5. Request &amp; Validation &bull; 6. File Storage &amp; Upload &bull; 7. Session, Flash &amp; Redirect &bull; 8. Auth Facade &amp; Hash &bull; 9. Blade Directives &amp; Helpers</p>
+    </div>
+    <div class="index-card bs">
+      <h4>Bagian II — Bootstrap 5.3 &amp; Icons</h4>
+      <p>10. Grid &amp; Breakpoints &bull; 11. Flex, Spacing &amp; Text Utilities &bull; 12. Form &amp; Validation Classes &bull; 13. Table, Card, Alert, Modal, Navbar, Badge &amp; Button (<code>data-bs-*</code>) &bull; 14. Bootstrap Icons Umum (<code>bi-*</code>)</p>
+    </div>
+  </div>
+
+  <!-- ==================== BAGIAN I: LARAVEL 12 ==================== -->
+  <div class="part-banner part-laravel">BAGIAN I — LARAVEL 12.x API &amp; SYNTAX REFERENCE</div>
+
+  <!-- 1. ARTISAN CLI -->
+  <div class="section-title">
+    <span>1. Artisan CLI</span>
+    <span class="section-tag">php artisan [command]</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">make:model</span> [-mcr]</div>
+      <div class="entry-desc">Membuat file model beserta migration, controller, dan resource method sekaligus.</div>
+      <pre class="code">php artisan make:model Product -mcr</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">make:controller</span> [--resource]</div>
+      <div class="entry-desc">Membuat controller dengan 7 method standar resource (index, create, store, dst.).</div>
+      <pre class="code">php artisan make:controller ProductController --resource</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">make:migration</span></div>
+      <div class="entry-desc">Membuat file migrasi baru di folder <code>database/migrations/</code>.</div>
+      <pre class="code">php artisan make:migration create_products_table</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">make:middleware</span></div>
+      <div class="entry-desc">Membuat class middleware baru di folder <code>app/Http/Middleware/</code>.</div>
+      <pre class="code">php artisan make:middleware EnsureAdmin</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">make:seeder</span> / <span class="tag-lv">db:seed</span></div>
+      <div class="entry-desc">Membuat class seeder dan menjalankan pengisian data awal ke database.</div>
+      <pre class="code">php artisan make:seeder UserSeeder
+php artisan db:seed --class=UserSeeder</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">migrate</span> / <span class="tag-lv">migrate:fresh --seed</span></div>
+      <div class="entry-desc">Menjalankan migrasi pending atau mereset seluruh tabel lalu menjalankan seeder.</div>
+      <pre class="code">php artisan migrate
+php artisan migrate:fresh --seed</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">storage:link</span></div>
+      <div class="entry-desc">Membuat symbolic link dari <code>public/storage</code> ke <code>storage/app/public</code>.</div>
+      <pre class="code">php artisan storage:link</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">route:list</span> / <span class="tag-lv">optimize:clear</span></div>
+      <div class="entry-desc">Menampilkan daftar seluruh route aktif atau menghapus cache config, route, dan view.</div>
+      <pre class="code">php artisan route:list
+php artisan optimize:clear</pre>
+    </div>
+  </div>
+
+  <!-- 2. ROUTING & MIDDLEWARE -->
+  <div class="section-title">
+    <span>2. Routing &amp; Middleware (Termasuk bootstrap/app.php)</span>
+    <span class="section-tag">routes/web.php &bull; bootstrap/app.php</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">Route::get / post / put / patch / delete</span></div>
+      <div class="entry-desc">Mendaftarkan route HTTP tunggal ke method controller tertentu dengan nama route.</div>
+      <pre class="code">Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">Route::resource()</span> / <span class="tag-lv">only()</span> / <span class="tag-lv">except()</span></div>
+      <div class="entry-desc">Mendaftarkan seluruh route CRUD standar atau membatasi aksi tertentu saja.</div>
+      <pre class="code">Route::resource('products', ProductController::class);
+Route::resource('orders', OrderController::class)->only(['index', 'store']);</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">Route::middleware()-&gt;group()</span></div>
+      <div class="entry-desc">Membungkus sekumpulan route agar wajib melewati middleware tertentu (mis. auth).</div>
+      <pre class="code">Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/dashboard', [AdminController::class, 'index']);
+});</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">Route::prefix()-&gt;name()-&gt;group()</span></div>
+      <div class="entry-desc">Memberikan awalan URL dan awalan nama route secara kolektif pada grup route.</div>
+      <pre class="code">Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/users', [UserController::class, 'index'])->name('users');
+});</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">withRouting()</span> (bootstrap/app.php)</div>
+      <div class="entry-desc">Mengonfigurasi file route web, api, console, dan endpoint health check di Laravel 12.</div>
+      <pre class="code">->withRouting(
+    web: __DIR__.'/../routes/web.php',
+    api: __DIR__.'/../routes/api.php',
+    health: '/up',
+)</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">withMiddleware()</span> &amp; <span class="tag-lv">alias()</span> (bootstrap/app.php)</div>
+      <div class="entry-desc">Mendaftarkan alias middleware kustom atau menambahkan middleware global di Laravel 12.</div>
+      <pre class="code">->withMiddleware(function (Middleware $middleware) {
+    $middleware->alias(['admin' => \App\Http\Middleware\EnsureAdmin::class]);
+    // $middleware->append(\App\Http\Middleware\LogRequest::class);
+})</pre>
+    </div>
+  </div>
+
+  <!-- 3. SCHEMA / MIGRATION -->
+  <div class="section-title">
+    <span>3. Schema &amp; Migration Column Types + Foreign Key</span>
+    <span class="section-tag">Illuminate\Database\Schema\Blueprint</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">$table-&gt;id()</span> / <span class="tag-lv">timestamps()</span> / <span class="tag-lv">softDeletes()</span></div>
+      <div class="entry-desc">Membuat primary key auto-increment, kolom created_at/updated_at, dan deleted_at.</div>
+      <pre class="code">$table->id();
+$table->timestamps();
+$table->softDeletes();</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">string()</span> / <span class="tag-lv">text()</span> / <span class="tag-lv">enum()</span></div>
+      <div class="entry-desc">Mendefinisikan kolom VARCHAR, TEXT panjang, dan nilai pilihan terbatas (ENUM).</div>
+      <pre class="code">$table->string('name', 120);
+$table->text('description')->nullable();
+$table->enum('status', ['draft', 'published'])->default('draft');</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">integer()</span> / <span class="tag-lv">decimal()</span> / <span class="tag-lv">boolean()</span> / <span class="tag-lv">date()</span></div>
+      <div class="entry-desc">Mendefinisikan tipe angka bulat, desimal presisi, boolean, dan tanggal.</div>
+      <pre class="code">$table->integer('stock')->default(0);
+$table->decimal('price', 12, 2);
+$table->boolean('is_active')->default(true);
+$table->date('published_at')->nullable();</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">nullable()</span> / <span class="tag-lv">unique()</span> / <span class="tag-lv">default()</span></div>
+      <div class="entry-desc">Modifier kolom agar boleh NULL, bersifat unik, atau memiliki nilai bawaan.</div>
+      <pre class="code">$table->string('email')->unique();
+$table->string('photo')->nullable();
+$table->string('role')->default('user');</pre>
+    </div>
+    <div class="entry full-span">
+      <div class="entry-name"><span class="tag-lv">$table-&gt;foreignId()-&gt;constrained()-&gt;cascadeOnDelete()</span></div>
+      <div class="entry-desc">Membuat kolom foreign key UNSIGNED BIGINT beserta constraint relasi dan aksi hapus/ubah otomatis.</div>
+      <pre class="code">$table->foreignId('category_id')->constrained('categories')->cascadeOnDelete();
+$table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();</pre>
+    </div>
+  </div>
+
+  <!-- 4. ELOQUENT ORM -->
+  <div class="section-title">
+    <span>4. Eloquent ORM: Mass Assignment, Casts, Relasi &amp; Query</span>
+    <span class="section-tag">Illuminate\Database\Eloquent\Model</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">$fillable</span> / <span class="tag-lv">$guarded</span></div>
+      <div class="entry-desc">Menentukan daftar kolom yang diizinkan (whitelist) atau dilarang untuk mass assignment.</div>
+      <pre class="code">protected $fillable = ['category_id', 'name', 'price', 'photo'];
+// atau izinkan semua kecuali id:
+protected $guarded = ['id'];</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">protected function casts(): array</span></div>
+      <div class="entry-desc">Mengonversi atribut tabel ke tipe data PHP/enkripsi secara otomatis (standar Laravel 11/12).</div>
+      <pre class="code">protected function casts(): array {
+    return ['is_active' => 'boolean', 'password' => 'hashed'];
+}</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">hasMany()</span> / <span class="tag-lv">belongsTo()</span></div>
+      <div class="entry-desc">Mendefinisikan relasi One-to-Many pada model induk dan kebalikannya pada model anak.</div>
+      <pre class="code">public function products() { return $this->hasMany(Product::class); }
+public function category() { return $this->belongsTo(Category::class); }</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">hasOne()</span> / <span class="tag-lv">belongsToMany()</span></div>
+      <div class="entry-desc">Mendefinisikan relasi One-to-One atau Many-to-Many melalui tabel pivot.</div>
+      <pre class="code">public function profile() { return $this->hasOne(Profile::class); }
+public function tags() { return $this->belongsToMany(Tag::class); }</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">all()</span> / <span class="tag-lv">findOrFail()</span> / <span class="tag-lv">firstOrFail()</span></div>
+      <div class="entry-desc">Mengambil seluruh baris atau satu record berdasarkan ID/kriteria (404 jika tidak ada).</div>
+      <pre class="code">$items = Product::all();
+$item = Product::findOrFail($id);</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">where()</span> / <span class="tag-lv">when()</span> / <span class="tag-lv">orderBy()</span> / <span class="tag-lv">paginate()</span></div>
+      <div class="entry-desc">Menyaring, mencari secara kondisional, mengurutkan, dan membagi halaman hasil query.</div>
+      <pre class="code">$products = Product::when($q, fn($qry) => $qry->where('name', 'like', "%{$q}%"))
+    ->latest()->paginate(10);</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">with()</span> (Eager Loading)</div>
+      <div class="entry-desc">Memuat relasi di awal untuk mencegah masalah query berulang (N+1 Query Problem).</div>
+      <pre class="code">$products = Product::with(['category', 'user'])->get();</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">create()</span> / <span class="tag-lv">update()</span> / <span class="tag-lv">delete()</span></div>
+      <div class="entry-desc">Menyimpan record baru, memperbarui record yang sudah ada, atau menghapus record.</div>
+      <pre class="code">Product::create($validated);
+$product->update($validated);
+$product->delete();</pre>
+    </div>
+  </div>
+
+  <!-- 5. REQUEST & VALIDATION -->
+  <div class="section-title">
+    <span>5. Request &amp; Validation Rules</span>
+    <span class="section-tag">Illuminate\Http\Request &bull; Illuminate\Validation\Rule</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">$request-&gt;validate()</span></div>
+      <div class="entry-desc">Memvalidasi input request; otomatis redirect back dengan error jika gagal.</div>
+      <pre class="code">$validated = $request->validate([
+    'name'  => ['required', 'string', 'max:100'],
+    'price' => ['required', 'numeric', 'min:0'],
+]);</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">Rule::unique()-&gt;ignore()</span></div>
+      <div class="entry-desc">Memastikan nilai kolom unik sambil mengecualikan ID record saat ini ketika update.</div>
+      <pre class="code">use Illuminate\Validation\Rule;
+'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)]</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">input()</span> / <span class="tag-lv">only()</span> / <span class="tag-lv">except()</span> / <span class="tag-lv">boolean()</span></div>
+      <div class="entry-desc">Mengambil nilai input tertentu, menyaring key yang diizinkan, atau membaca checkbox boolean.</div>
+      <pre class="code">$keyword = $request->input('search');
+$data = $request->only(['name', 'price']);
+$active = $request->boolean('is_active');</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">hasFile()</span> / <span class="tag-lv">file()</span></div>
+      <div class="entry-desc">Memeriksa keberadaan file yang diunggah dan mengambil instance <code>UploadedFile</code>.</div>
+      <pre class="code">if ($request->hasFile('photo')) {
+    $file = $request->file('photo');
+}</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">Aturan Validasi Umum</span></div>
+      <div class="entry-desc">Aturan tipe data, panjang karakter, kecocokan password, dan referensi tabel database.</div>
+      <pre class="code">'password'    => 'required|string|min:8|confirmed',
+'category_id' => 'required|exists:categories,id',
+'stock'       => 'required|integer|min:0',</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">Aturan Validasi File &amp; Gambar</span></div>
+      <div class="entry-desc">Membatasi unggahan hanya gambar dengan ekstensi tertentu dan ukuran maksimal (dalam KB).</div>
+      <pre class="code">'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048']</pre>
+    </div>
+  </div>
+
+  <!-- 6. FILE STORAGE / UPLOAD -->
+  <div class="section-title">
+    <span>6. File Storage &amp; Upload</span>
+    <span class="section-tag">Illuminate\Support\Facades\Storage</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">store('folder', 'public')</span></div>
+      <div class="entry-desc">Menyimpan file unggahan dengan nama acak unik ke <code>storage/app/public/folder</code>.</div>
+      <pre class="code">$path = $request->file('photo')->store('products', 'public');</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">storeAs('folder', $name, 'public')</span></div>
+      <div class="entry-desc">Menyimpan file unggahan dengan nama file kustom ke disk public.</div>
+      <pre class="code">$name = time() . '_' . $request->file('photo')->getClientOriginalName();
+$path = $request->file('photo')->storeAs('products', $name, 'public');</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">Storage::disk('public')-&gt;delete()</span></div>
+      <div class="entry-desc">Menghapus file lama dari disk public setelah memeriksa keberadaannya terlebih dahulu.</div>
+      <pre class="code">if ($product->photo && Storage::disk('public')->exists($product->photo)) {
+    Storage::disk('public')->delete($product->photo);
+}</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">asset('storage/' . $path)</span></div>
+      <div class="entry-desc">Menghasilkan URL publik untuk menampilkan file yang tersimpan di disk public.</div>
+      <pre class="code">&lt;img src="{{ asset('storage/' . $product->photo) }}" alt="Foto"&gt;</pre>
+    </div>
+  </div>
+
+  <!-- 7. SESSION, FLASH & REDIRECT -->
+  <div class="section-title">
+    <span>7. Session, Flash Message &amp; Response / Redirect</span>
+    <span class="section-tag">redirect() &bull; session() &bull; response()</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">redirect()-&gt;route()-&gt;with()</span></div>
+      <div class="entry-desc">Mengarahkan ke route bernama tertentu sambil mengirim pesan flash sekali pakai ke session.</div>
+      <pre class="code">return redirect()->route('products.index')
+    ->with('success', 'Data berhasil disimpan.');</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">back()-&gt;withInput()-&gt;withErrors()</span></div>
+      <div class="entry-desc">Mengembalikan ke halaman sebelumnya dengan mempertahankan input lama dan pesan error.</div>
+      <pre class="code">return back()->withInput()->withErrors([
+    'email' => 'Email atau password salah.',
+]);</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">session()</span> / <span class="tag-lv">session()-&gt;has()</span></div>
+      <div class="entry-desc">Membaca nilai session atau memeriksa apakah key flash/session tersedia.</div>
+      <pre class="code">@if (session('success'))
+    &lt;div class="alert alert-success"&gt;{{ session('success') }}&lt;/div&gt;
+@endif</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">response()-&gt;json()</span> / <span class="tag-lv">abort_if()</span></div>
+      <div class="entry-desc">Mengembalikan respons JSON dengan status HTTP atau menghentikan request dengan kode error.</div>
+      <pre class="code">return response()->json(['data' => $items], 200);
+abort_if($product->user_id !== Auth::id(), 403);</pre>
+    </div>
+  </div>
+
+  <!-- 8. AUTH FACADE -->
+  <div class="section-title">
+    <span>8. Auth Facade &amp; Keamanan Session</span>
+    <span class="section-tag">Illuminate\Support\Facades\Auth &bull; Hash</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">Auth::attempt($credentials, $remember)</span></div>
+      <div class="entry-desc">Memverifikasi kredensial login terhadap tabel users dan membuat session login jika cocok.</div>
+      <pre class="code">if (Auth::attempt($credentials, $request->boolean('remember'))) {
+    $request->session()->regenerate();
+}</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">Auth::user()</span> / <span class="tag-lv">Auth::id()</span> / <span class="tag-lv">Auth::check()</span></div>
+      <div class="entry-desc">Mengambil object user login, ID user login, atau mengecek status autentikasi.</div>
+      <pre class="code">$user = Auth::user();
+$userId = Auth::id();
+$isLoggedIn = Auth::check();</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">Auth::logout()</span> + <span class="tag-lv">invalidate()</span> + <span class="tag-lv">regenerateToken()</span></div>
+      <div class="entry-desc">Mengeluarkan user dan menghancurkan session serta token CSRF lama demi keamanan.</div>
+      <pre class="code">Auth::logout();
+$request->session()->invalidate();
+$request->session()->regenerateToken();</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">Hash::make()</span> / <span class="tag-lv">Hash::check()</span></div>
+      <div class="entry-desc">Mengenkripsi password dengan bcrypt/argon2 atau membandingkan teks biasa dengan hash.</div>
+      <pre class="code">$hashed = Hash::make($request->password);
+$valid = Hash::check($plain, $user->password);</pre>
+    </div>
+  </div>
+
+  <!-- 9. BLADE DIRECTIVES & HELPERS -->
+  <div class="section-title">
+    <span>9. Blade Directives &amp; View Helpers</span>
+    <span class="section-tag">resources/views/*.blade.php</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">@extends</span> / <span class="tag-lv">@section</span> / <span class="tag-lv">@yield</span> / <span class="tag-lv">@include</span></div>
+      <div class="entry-desc">Mewarisi layout induk, mengisi blok konten, atau menyisipkan partial view.</div>
+      <pre class="code">@extends('layouts.app')
+@section('content') ... @endsection
+{{-- Di layout induk: --}} @yield('content') @include('partials.nav')</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">@csrf</span> &amp; <span class="tag-lv">@method('PUT' | 'DELETE')</span></div>
+      <div class="entry-desc">Menyisipkan token keamanan CSRF dan method spoofing untuk PUT/PATCH/DELETE di form HTML.</div>
+      <pre class="code">&lt;form action="{{ route('products.update', $product) }}" method="POST"&gt;
+    @csrf
+    @method('PUT')
+&lt;/form&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">@forelse</span> / <span class="tag-lv">@empty</span> / <span class="tag-lv">@endforelse</span></div>
+      <div class="entry-desc">Melakukan perulangan koleksi sekaligus menyediakan blok fallback saat data kosong.</div>
+      <pre class="code">@forelse ($products as $item)
+    &lt;tr&gt;&lt;td&gt;{{ $item->name }}&lt;/td&gt;&lt;/tr&gt;
+@empty
+    &lt;tr&gt;&lt;td colspan="3"&gt;Belum ada data.&lt;/td&gt;&lt;/tr&gt;
+@endforelse</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">@error('field')</span> &amp; <span class="tag-lv">old('field', $default)</span></div>
+      <div class="entry-desc">Menampilkan pesan validasi per field dan mempertahankan nilai input sebelumnya.</div>
+      <pre class="code">&lt;input name="name" value="{{ old('name', $product->name ?? '') }}"
+       class="form-control @error('name') is-invalid @enderror"&gt;
+@error('name') &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt; @enderror</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">@auth</span> / <span class="tag-lv">@guest</span></div>
+      <div class="entry-desc">Menampilkan elemen UI secara kondisional berdasarkan status login pengguna.</div>
+      <pre class="code">@auth
+    &lt;span&gt;Halo, {{ Auth::user()->name }}&lt;/span&gt;
+@elseguest
+    &lt;a href="{{ route('login') }}"&gt;Login&lt;/a&gt;
+@endauth</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-lv">links()</span> &amp; <span class="tag-lv">Paginator::useBootstrapFive()</span></div>
+      <div class="entry-desc">Merender tombol paginasi Bootstrap 5 (daftarkan <code>useBootstrapFive()</code> di <code>AppServiceProvider</code>).</div>
+      <pre class="code">// AppServiceProvider::boot(): Paginator::useBootstrapFive();
+{{ $products->withQueryString()->links() }}</pre>
+    </div>
+  </div>
+
+  <!-- ==================== BAGIAN II: BOOTSTRAP 5.3 ==================== -->
+  <div class="part-banner part-bootstrap">BAGIAN II — BOOTSTRAP 5.3 &amp; BOOTSTRAP ICONS REFERENCE</div>
+
+  <!-- 10. GRID & BREAKPOINTS -->
+  <div class="section-title">
+    <span>10. Grid System &amp; Breakpoints</span>
+    <span class="section-tag">sm (&ge;576px) &bull; md (&ge;768px) &bull; lg (&ge;992px) &bull; xl (&ge;1200px) &bull; xxl (&ge;1400px)</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.container</span> / <span class="tag-bs">.container-fluid</span></div>
+      <div class="entry-desc">Pembungkus utama grid dengan lebar responsif terpusat atau lebar penuh 100%.</div>
+      <pre class="code">&lt;div class="container py-4"&gt;...&lt;/div&gt;
+&lt;div class="container-fluid px-3"&gt;...&lt;/div&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.row</span> &amp; <span class="tag-bs">.col-{bp}-{1..12}</span></div>
+      <div class="entry-desc">Baris grid 12 kolom yang responsif sesuai ukuran layar (mobile-first).</div>
+      <pre class="code">&lt;div class="row"&gt;
+    &lt;div class="col-12 col-md-6 col-lg-4"&gt;Kolom&lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.g-*</span> / <span class="tag-bs">.gx-*</span> / <span class="tag-bs">.gy-*</span></div>
+      <div class="entry-desc">Mengatur jarak antar kolom dan baris (gutter) dari skala 0 hingga 5.</div>
+      <pre class="code">&lt;div class="row g-3"&gt;...&lt;/div&gt;
+&lt;div class="row gx-4 gy-2"&gt;...&lt;/div&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.row-cols-{bp}-{1..6}</span></div>
+      <div class="entry-desc">Menentukan jumlah kolom otomatis per baris tanpa menulis class <code>.col-*</code> berulang.</div>
+      <pre class="code">&lt;div class="row row-cols-1 row-cols-md-3 g-3"&gt;
+    &lt;div class="col"&gt;...&lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+  </div>
+
+  <!-- 11. FLEX & SPACING UTILITIES -->
+  <div class="section-title">
+    <span>11. Flex, Spacing &amp; Text Utilities</span>
+    <span class="section-tag">Skala 0..5 (0, .25rem, .5rem, 1rem, 1.5rem, 3rem) &bull; auto</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.d-flex</span> / <span class="tag-bs">.justify-content-*</span> / <span class="tag-bs">.align-items-*</span></div>
+      <div class="entry-desc">Mengaktifkan flexbox serta mengatur perataan horizontal dan vertikal antar elemen.</div>
+      <pre class="code">&lt;div class="d-flex justify-content-between align-items-center"&gt;
+    &lt;h5&gt;Judul&lt;/h5&gt; &lt;a href="#" class="btn btn-primary"&gt;Tambah&lt;/a&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.flex-wrap</span> / <span class="tag-bs">.gap-{0..5}</span></div>
+      <div class="entry-desc">Mengizinkan item flex turun ke baris baru dan memberi jarak antar item flex/grid.</div>
+      <pre class="code">&lt;div class="d-flex flex-wrap gap-2"&gt;
+    &lt;button class="btn btn-sm btn-warning"&gt;Edit&lt;/button&gt;
+    &lt;button class="btn btn-sm btn-danger"&gt;Hapus&lt;/button&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">m{t|b|s|e|x|y}-*</span> &amp; <span class="tag-bs">p{t|b|s|e|x|y}-*</span></div>
+      <div class="entry-desc">Margin dan padding: t=top, b=bottom, s=start (kiri), e=end (kanan), x=horizontal, y=vertikal.</div>
+      <pre class="code">&lt;div class="mt-3 mb-4 p-3 px-md-4 mx-auto"&gt;Konten&lt;/div&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.text-*</span> / <span class="tag-bs">.fw-bold</span> / <span class="tag-bs">.text-body-secondary</span></div>
+      <div class="entry-desc">Perataan teks (<code>text-center</code>, <code>text-end</code>), ketebalan huruf, dan warna teks sekunder v5.3.</div>
+      <pre class="code">&lt;td class="text-end fw-bold"&gt;Rp 50.000&lt;/td&gt;
+&lt;small class="text-body-secondary"&gt;Opsional&lt;/small&gt;</pre>
+    </div>
+  </div>
+
+  <!-- 12. FORM & VALIDATION CLASSES -->
+  <div class="section-title">
+    <span>12. Form &amp; Validation Classes</span>
+    <span class="section-tag">Forms &bull; Input Group &bull; Server-side Validation</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.form-label</span> &amp; <span class="tag-bs">.form-control</span></div>
+      <div class="entry-desc">Styling standar untuk label dan input teks, email, password, file, maupun textarea.</div>
+      <pre class="code">&lt;label for="name" class="form-label"&gt;Nama&lt;/label&gt;
+&lt;input type="text" id="name" name="name" class="form-control"&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.form-select</span> &amp; <span class="tag-bs">.form-check</span></div>
+      <div class="entry-desc">Styling dropdown <code>&lt;select&gt;</code> serta checkbox/radio button beserta labelnya.</div>
+      <pre class="code">&lt;select name="cat" class="form-select"&gt;&lt;option&gt;Pilih&lt;/option&gt;&lt;/select&gt;
+&lt;div class="form-check"&gt;
+    &lt;input class="form-check-input" type="checkbox" id="ok"&gt;
+    &lt;label class="form-check-label" for="ok"&gt;Aktif&lt;/label&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.input-group</span> &amp; <span class="tag-bs">.input-group-text</span></div>
+      <div class="entry-desc">Menggabungkan teks/ikon/tombol (mis. Rp atau tombol cari) menempel dengan input.</div>
+      <pre class="code">&lt;div class="input-group"&gt;
+    &lt;span class="input-group-text"&gt;Rp&lt;/span&gt;
+    &lt;input type="number" class="form-control" name="price"&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.is-invalid</span> &amp; <span class="tag-bs">.invalid-feedback</span></div>
+      <div class="entry-desc">Menandai input bermasalah dengan bingkai merah dan menampilkan pesan error di bawahnya.</div>
+      <pre class="code">&lt;input type="email" class="form-control is-invalid"&gt;
+&lt;div class="invalid-feedback"&gt;Format email tidak valid.&lt;/div&gt;</pre>
+    </div>
+  </div>
+
+  <!-- 13. TABLE, CARD, ALERT, MODAL, NAVBAR, BADGE & BUTTON -->
+  <div class="section-title">
+    <span>13. Table, Card, Alert, Modal, Navbar, Badge &amp; Button (data-bs-*)</span>
+    <span class="section-tag">Components &bull; data-bs-toggle &bull; data-bs-target &bull; data-bs-dismiss</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.table</span> / <span class="tag-bs">.table-striped</span> / <span class="tag-bs">.table-responsive</span></div>
+      <div class="entry-desc">Tabel belang dengan efek hover dan scroll horizontal otomatis pada layar sempit.</div>
+      <pre class="code">&lt;div class="table-responsive"&gt;
+    &lt;table class="table table-striped table-hover align-middle"&gt;...&lt;/table&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.card</span> / <span class="tag-bs">.card-header</span> / <span class="tag-bs">.card-body</span> / <span class="tag-bs">.card-footer</span></div>
+      <div class="entry-desc">Kontainer panel kotak untuk membungkus form, statistik, atau daftar kartu item.</div>
+      <pre class="code">&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header fw-bold"&gt;Judul&lt;/div&gt;
+    &lt;div class="card-body"&gt;Isi&lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.alert</span> + <span class="tag-bs">.alert-dismissible</span> + <span class="tag-bs">data-bs-dismiss="alert"</span></div>
+      <div class="entry-desc">Kotak notifikasi flash (success/danger/warning) dengan tombol tutup interaktif.</div>
+      <pre class="code">&lt;div class="alert alert-success alert-dismissible fade show"&gt;
+    Berhasil disimpan.
+    &lt;button type="button" class="btn-close" data-bs-dismiss="alert"&gt;&lt;/button&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">.btn</span> / <span class="tag-bs">.btn-{variant}</span> / <span class="tag-bs">.badge.text-bg-*</span></div>
+      <div class="entry-desc">Tombol aksi standar/outline dan label status kecil (menggunakan <code>text-bg-*</code> di v5.3).</div>
+      <pre class="code">&lt;button class="btn btn-primary btn-sm"&gt;Simpan&lt;/button&gt;
+&lt;a class="btn btn-outline-secondary btn-sm"&gt;Batal&lt;/a&gt;
+&lt;span class="badge text-bg-success"&gt;Lunas&lt;/span&gt;</pre>
+    </div>
+    <div class="entry full-span">
+      <div class="entry-name"><span class="tag-bs">.modal</span> + <span class="tag-bs">data-bs-toggle="modal"</span> + <span class="tag-bs">data-bs-target="#id"</span></div>
+      <div class="entry-desc">Tombol pemicu dan struktur dialog modal (mis. konfirmasi hapus atau detail cepat).</div>
+      <pre class="code">&lt;button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#delModal"&gt;Hapus&lt;/button&gt;
+&lt;div class="modal fade" id="delModal" tabindex="-1"&gt;
+  &lt;div class="modal-dialog"&gt;&lt;div class="modal-content"&gt;
+    &lt;div class="modal-header"&gt;&lt;h5 class="modal-title"&gt;Konfirmasi&lt;/h5&gt;&lt;button class="btn-close" data-bs-dismiss="modal"&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;div class="modal-body"&gt;Yakin ingin menghapus?&lt;/div&gt;
+    &lt;div class="modal-footer"&gt;&lt;button class="btn btn-secondary" data-bs-dismiss="modal"&gt;Batal&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+    <div class="entry full-span">
+      <div class="entry-name"><span class="tag-bs">.navbar</span> + <span class="tag-bs">.navbar-expand-lg</span> + <span class="tag-bs">data-bs-toggle="collapse"</span></div>
+      <div class="entry-desc">Header navigasi responsif yang otomatis menciut menjadi tombol hamburger pada layar kecil.</div>
+      <pre class="code">&lt;nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom"&gt;&lt;div class="container"&gt;
+  &lt;a class="navbar-brand fw-bold" href="/"&gt;AppLKS&lt;/a&gt;
+  &lt;button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu"&gt;&lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;div class="collapse navbar-collapse" id="navMenu"&gt;&lt;ul class="navbar-nav ms-auto"&gt;&lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Menu&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/nav&gt;</pre>
+    </div>
+  </div>
+
+  <!-- 14. BOOTSTRAP ICONS -->
+  <div class="section-title">
+    <span>14. Bootstrap Icons Umum</span>
+    <span class="section-tag">&lt;i class="bi bi-{nama}"&gt;&lt;/i&gt;</span>
+  </div>
+  <div class="entries-grid">
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">Aksi Data</span> (Tambah, Edit, Hapus, Detail)</div>
+      <div class="entry-desc">Class ikon paling sering dipakai pada tombol aksi tabel dan halaman detail.</div>
+      <pre class="code">&lt;i class="bi bi-plus-lg"&gt;&lt;/i&gt; &lt;i class="bi bi-pencil-square"&gt;&lt;/i&gt;
+&lt;i class="bi bi-trash"&gt;&lt;/i&gt;   &lt;i class="bi bi-eye"&gt;&lt;/i&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">Navigasi &amp; Pencarian</span></div>
+      <div class="entry-desc">Class ikon untuk kotak pencarian, tombol kembali, dan tautan beranda.</div>
+      <pre class="code">&lt;i class="bi bi-search"&gt;&lt;/i&gt;
+&lt;i class="bi bi-arrow-left"&gt;&lt;/i&gt;  &lt;i class="bi bi-house-door"&gt;&lt;/i&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">Autentikasi &amp; Pengguna</span></div>
+      <div class="entry-desc">Class ikon untuk tombol login, logout, dan profil pengguna di navbar.</div>
+      <pre class="code">&lt;i class="bi bi-box-arrow-in-right"&gt;&lt;/i&gt; &lt;!-- Login --&gt;
+&lt;i class="bi bi-box-arrow-right"&gt;&lt;/i&gt;    &lt;!-- Logout --&gt;
+&lt;i class="bi bi-person-circle"&gt;&lt;/i&gt;</pre>
+    </div>
+    <div class="entry">
+      <div class="entry-name"><span class="tag-bs">Status &amp; Berkas</span> (Upload, Download, Alert)</div>
+      <div class="entry-desc">Class ikon untuk notifikasi sukses/peringatan serta aksi unggah atau unduh berkas.</div>
+      <pre class="code">&lt;i class="bi bi-check-circle"&gt;&lt;/i&gt; &lt;i class="bi bi-exclamation-triangle"&gt;&lt;/i&gt;
+&lt;i class="bi bi-upload"&gt;&lt;/i&gt;       &lt;i class="bi bi-download"&gt;&lt;/i&gt;</pre>
+    </div>
+  </div>
+
+  <footer class="doc-footer">
+    <span>Referensi Sintaks Atomik &mdash; Laravel 12.x &amp; Bootstrap 5.3</span>
+    <span>Seleksi LKS Web Technologies</span>
+  </footer>
+
+</body>
+</html>
